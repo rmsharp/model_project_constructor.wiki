@@ -83,8 +83,8 @@ Configuration at `pyproject.toml:58-77`:
 
 - `testpaths = ["tests"]`
 - `pythonpath = ["src", "packages/data-agent/src"]`
-- `addopts = "-ra --cov=model_project_constructor --cov=model_project_constructor_data_agent --cov-report=term-missing --cov-fail-under=94"`
-- Coverage floor: **94%** across both packages combined, branch coverage enabled.
+- `addopts = "-ra --cov=model_project_constructor --cov=model_project_constructor_data_agent --cov-report=term-missing --cov-fail-under=95"`
+- Coverage floor: **95%** across both packages combined, branch coverage enabled.
 - Excluded from coverage by pragma: `pragma: no cover`, `raise NotImplementedError`, `if TYPE_CHECKING:`.
 
 Run locally:
@@ -95,7 +95,7 @@ uv run pytest tests/agents/intake/  # one subdir
 uv run pytest -k "test_envelope"    # by name pattern
 ```
 
-Current snapshot: **120 test functions** across `tests/` subdirectories (`agents/intake/`, `agents/data/`, `agents/website/`, `orchestrator/`, `schemas/`, `ui/intake/`, `data_agent_package/`, `fixtures/`, plus the top-level `test_data_agent_decoupling.py`).
+Current snapshot: **131 test functions** across `tests/` subdirectories (`agents/intake/`, `agents/data/`, `agents/website/`, `orchestrator/`, `schemas/`, `ui/intake/`, `data_agent_package/`, `fixtures/`, `scripts/`, plus the top-level `test_data_agent_decoupling.py`).
 
 ### 2.4 Data-agent decoupling
 
@@ -184,7 +184,7 @@ When adding a new contract, add a structural guard alongside it. CI enforcement 
 
 Non-trivial changes (anything touching more than ~5 files, any refactor, any new agent, any schema change) should follow the session protocol documented at:
 
-- `SESSION_RUNNER.md` (306 lines) — operating procedure: orient → execute → close out.
+- `SESSION_RUNNER.md` (321 lines) — operating procedure: orient → execute → close out.
 - `SAFEGUARDS.md` (183 lines) — commit discipline, blast-radius limits, mode-switching rules.
 - `CLAUDE.md` (61 lines) — project overview and session protocol reference.
 
@@ -209,7 +209,7 @@ These aren't style preferences — they are documented responses to specific pas
    uv run pytest -q
    uv run pytest tests/test_data_agent_decoupling.py -v --no-cov
    ```
-3. **Open the PR against `master`**. Reference any related `docs/planning/` document. If you introduce a new extension surface, add a test per [Extending the Pipeline](Extending-the-Pipeline) §5.
+3. **Open the PR against `master`**. Reference any related `docs/planning/` (active) or `docs/architecture-history/` (archived) document. If you introduce a new extension surface, add a test per [Extending the Pipeline](Extending-the-Pipeline) §5.
 4. **Expect review feedback on `docs/` as strictly as on `src/`.** Architecture plans, wiki pages, and schema docstrings are load-bearing; they are reviewed with the same rigor as code.
 5. **Squash-merge is the norm.** Preserve a clean `master` history. The PR description is the canonical commit message for the merge commit.
 

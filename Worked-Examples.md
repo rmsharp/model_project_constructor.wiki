@@ -76,6 +76,25 @@ The orchestrator converts the `IntakeReport` into a `DataRequest` and hands it t
 
 (The sample fixture uses a narrower TX-2024 scope than the intake; it illustrates the `DataRequest` shape rather than being the literal output of the full subrogation intake.)
 
+#### Optional: attaching a data source inventory
+
+A team that already has a curated catalog of relevant tables can hand the Data Agent a `DataSourceInventory` via the optional `data_source_inventory` field on `DataRequest`. The agent renders a summarized block into the query-generation prompt so the LLM prefers inventory-named tables, and each returned `PrimaryQuery` records its inventory provenance under `inventory_entries_used`.
+
+Using the shipped `tests/fixtures/sample_curated_inventory.json` (two tables: `public.claim_events` and `public.subrogation_outcomes`):
+
+```python
+import json
+from pathlib import Path
+from model_project_constructor_data_agent import DataRequest, DataSourceInventory
+
+inventory = DataSourceInventory.model_validate(
+    json.loads(Path("tests/fixtures/sample_curated_inventory.json").read_text())
+)
+request = DataRequest(..., data_source_inventory=inventory)
+```
+
+With the inventory attached, a run against a real Claude model would produce a `PrimaryQuery.inventory_entries_used` pointing back at `public.claim_events` / `public.subrogation_outcomes`. Callers who omit the field get the pre-Phase-3 behaviour unchanged.
+
 ### Step 4 — DataReport output
 
 The Data Agent produces `tests/fixtures/sample_datareport.json`:
@@ -212,7 +231,7 @@ Fairness scaffolds (`governance_templates.py:788-829`, triggered by `uses_protec
 | `tests/fixtures/tier2_intake.json` | Commercial property loss reserving | Tier-2 high, regression |
 | `tests/fixtures/pricing_optimization.yaml` | Premium elasticity | Drives the rating engine directly |
 | `tests/fixtures/fraud_triage.yaml` | Real-time FNOL fraud routing | Continuous cycle time |
-| `tests/fixtures/intake_question_cap.yaml` | Test fixture for the 10-question cap | Not a domain scenario |
+| `tests/fixtures/intake_question_cap.yaml` | Test fixture for the `MAX_QUESTIONS` cap | Not a domain scenario |
 | `tests/fixtures/intake_revision_cap.yaml` | Test fixture for the 3-revision cap | Not a domain scenario |
 
 ---
@@ -229,7 +248,7 @@ uv sync --extra agents --extra ui --extra dev
 uv run python scripts/run_pipeline.py --host gitlab
 ```
 
-By default `scripts/run_pipeline.py` uses the `subrogation` fixture path through the pipeline, writes checkpoints to `.orchestrator/checkpoints/<run_id>/`, and materializes the generated project via `FakeRepoClient` (a list of commits held in memory, no network I/O). To exercise the real GitLab or GitHub code path, add `--live` and set the corresponding token env var (`GITLAB_PRIVATE_TOKEN` or `GITHUB_PRIVATE_TOKEN`).
+By default `scripts/run_pipeline.py` uses the `subrogation` fixture path through the pipeline, writes checkpoints to `.orchestrator/checkpoints/<run_id>/`, and materializes the generated project via `FakeRepoClient` (a list of commits held in memory, no network I/O). To exercise the real GitLab or GitHub code path, add `--live` and set the corresponding token env var (`GITLAB_TOKEN` or `GITHUB_TOKEN`).
 
 For a richer walkthrough including the intake YAML authoring step and the `model-intake-agent` CLI, see the repository tutorial at `docs/tutorial.md`.
 

@@ -1,6 +1,8 @@
 # Changelog
 
-This page records notable changes to the Model Project Constructor, grouped by implementation phase. Format loosely follows [Keep a Changelog](https://keepachangelog.com/). Dates are the commit dates on `master`; phases map to the structure in `docs/planning/architecture-plan.md` §14.
+> *Audience-facing release summary. For the maintainer commit-linked ledger, see `CHANGELOG.md` at the repository root. For the design-decision arc, see `Evolution` (sibling wiki page).*
+
+This page records notable changes to the Model Project Constructor, grouped by implementation phase. Format loosely follows [Keep a Changelog](https://keepachangelog.com/). Dates are the commit dates on `master`; phases map to the structure in `docs/architecture-history/architecture-plan.md` §14.
 
 The repository is currently at version `0.1.0` (pre-1.0, pilot-ready). No external releases have been cut; the `master` branch is the sole integration target.
 
@@ -135,8 +137,9 @@ Coverage floor increases trace the maturation of the test suite:
 | 2026-04-14 | `0b30014` | 80% → 90% | Post Phase 2B |
 | 2026-04-15 | `e91c9f2` | 90% → 93% | Post Phase 4B |
 | 2026-04-15 | `c3943a8` | 93% → 94% | Post Phase 5 |
+| 2026-04-18 | `7d90885` | 94% → 95% | Session 47 |
 
-Current floor: **94%**, enforced by `--cov-fail-under=94` in CI.
+Current floor: **95%**, enforced by `--cov-fail-under=95` in CI.
 
 Pilot-readiness fixes (Session 17, `17f661d` + `d62efc2` + `b8d8d7e`):
 
